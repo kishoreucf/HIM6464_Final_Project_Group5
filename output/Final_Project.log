@@ -1,0 +1,210 @@
+1                                                          The SAS System                             09:15 Monday, November 16, 2026
+
+NOTE: Copyright (c) 2016-2023 by SAS Institute Inc., Cary, NC, USA. 
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M7) 
+      Licensed to SAS ONDEMAND FOR ACADEMICS, Site 70209412.
+NOTE: This session is executing on the Linux 3.10.0-1160.99.1.el7.x86_64 (LIN X64) platform.
+
+NOTE: Analytical products available in this session include:
+      SAS/STAT 15.2
+      SAS/GRAPH 9.4_M7
+      SAS/ETS 15.2
+
+NOTE: SAS initialization used:
+      real time           0.08 seconds
+      cpu time            0.05 seconds
+      
+1          /*************************************************************************/
+2          /* HIM 6464C Final Project                                               */
+3          /* Evidence-Based Quality Improvement Analytics Project                  */
+4          /* Group 5                                                               */
+5          /* GitHub URL: https://github.com/kishoreucf/HIM6464_Final_Project_Group5 */
+6          /*************************************************************************/
+7          
+8          %let sas_path = /home/u6464005/HIM6464;
+9          libname final "&sas_path";
+NOTE: Libref FINAL was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /home/u6464005/HIM6464
+10         
+11         proc format;
+12             value $ynfmt
+13                 'Yes' = 'Yes / Up to Date'
+14                 'No'  = 'No / Not Up to Date';
+15             value $geo
+16                 'Rural' = 'Rural Residence'
+17                 'Urban' = 'Urban Residence';
+18             value $avail
+19                 'Yes' = 'Available via HIE/Records'
+20                 'No'  = 'Missing / Unavailable'
+21                 'N/A' = 'No External Imaging (In-System Only)';
+22         run;
+
+NOTE: Format $YNFMT has been output.
+NOTE: Format $GEO has been output.
+NOTE: Format $AVAIL has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+23         data WORK.bc_study;
+24             set final.bc;
+25             
+26             label Patient_ID                   = 'Patient Identification Number'
+27                   Age                          = 'Patient Age (Years)'
+28                   Race_Ethnicity               = 'Self-Reported Race/Ethnicity'
+29                   Insurance                    = 'Primary Health Insurance Payer'
+30                   Rural_Urban                  = 'Geographic Residence'
+31                   Clinic_ID                    = 'Primary Care Clinic Site'
+32                   Annual_Wellness_Visit        = 'Annual Wellness Visit Completed'
+33                   No_Show_History              = 'Missed Appointments in Prior Year'
+34                   PCP_Assigned                 = 'Primary Care Provider Assigned'
+35                   Reminder_Sent                = 'Screening Reminder Distributed'
+36                   Up_To_Date_Screening         = 'Current Breast Cancer Screening'
+37                   Prior_Imaging_Outside_System = 'Prior Imaging Outside Health System'
+38                   Prior_Imaging_Available      = 'Outside Imaging Available in EHR'
+39                   Callback_Required            = 'Screening Recall / Callback Required'
+40                   Additional_Imaging           = 'Diagnostic Workup / Additional Imaging'
+41                   Biopsy_Recommended           = 'Biopsy Recommended Post-Imaging'
+42                   Follow_Up_Completed          = 'Recommended Clinical Follow-Up Completed'
+43                   HIE_Connected                = 'Facility Connected to Regional HIE'
+44                   Imaging_Record_Complete      = 'Breast Imaging History Complete in EHR'
+45                   EHR_Data_Validated           = 'EHR Clinical Data Formally Validated'
+46                   Missed_Screening_Opportunity = 'Missed Clinical Screening Opportunity'
+47                   Potential_Data_Quality_Issue = 'Identified Data Completeness Issue';
+48             
+49             format Rural_Urban $geo.
+50                    Up_To_Date_Screening $ynfmt.
+51                    Prior_Imaging_Available $avail.;
+52         run;
+
+NOTE: There were 500 observations read from the data set FINAL.BC.
+NOTE: The data set WORK.BC_STUDY has 500 observations and 22 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+53         ods html path="&sas_path"
+54                  file="Final_Project.html"
+55                  style=htmlblue;
+NOTE: Writing HTML5(CHROME) Body file: Final_Project.html
+
+56         title1 "Table 1A. Demographic Profile: Continuous Measures (Age)";
+57         proc means data=WORK.bc_study n mean std median min max maxdec=2;
+58             var Age;
+59         run;
+
+NOTE: Multiple concurrent threads will be used to perform summarization. A maximum of 4 threads will be used.
+NOTE: The PROCEDURE MEANS used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.03 seconds
+      
+
+60         title1 "Table 1B. Study Population Baseline Characteristics (N = 500)";
+61         proc freq data=WORK.bc_study;
+62             tables Rural_Urban 
+63                    Race_Ethnicity 
+64                    Insurance 
+65                    Clinic_ID 
+66                    Annual_Wellness_Visit 
+67                    No_Show_History 
+68                    PCP_Assigned 
+69                    Reminder_Sent 
+70                    Up_To_Date_Screening 
+71                    Prior_Imaging_Outside_System 
+72                    Prior_Imaging_Available 
+73                    Callback_Required 
+74                    Potential_Data_Quality_Issue / nocum;
+75         run;
+
+NOTE: There were 500 observations read from the data set WORK.BC_STUDY.
+NOTE: The PROCEDURE FREQ used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+76         title1 "Table 2. Cross-Tabulation of Screening Adherence by Geographic Residence and Clinic Covariates";
+77         proc freq data=WORK.bc_study;
+78             tables (Rural_Urban Insurance Annual_Wellness_Visit No_Show_History Prior_Imaging_Outside_System Potential_Data_Quality_Issue) * Up_To_Date_Screening 
+79                    / chisq relrisk nocol nopercent;
+80         run;
+
+NOTE: There were 500 observations read from the data set WORK.BC_STUDY.
+NOTE: The PROCEDURE FREQ used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.05 seconds
+      
+
+81         title1 "Figure 1. Breast Cancer Screening Adherence Rates by Geographic Residence";
+82         footnote1 "Note: Regional Health System Target Benchmark = 80%. Urban screening: 79.4%; Rural screening: 70.6% (p = 0.0288).";
+83         proc sgplot data=WORK.bc_study;
+84             vbar Rural_Urban / group=Up_To_Date_Screening groupdisplay=cluster stat=pct
+85                                datalabel dataskin=gloss fillattrs=(transparency=0.1);
+86             yaxis label="Percentage of Population (%)" grid values=(0 to 100 by 10);
+87             xaxis label="Geographic Residence Classification";
+88             keylegend / title="Screening Status" position=topright;
+89         run;
+
+NOTE: Rendering SGPLOT graph to output file Final_Project.html.
+NOTE: The PROCEDURE SGPLOT used (Total process time):
+      real time           0.22 seconds
+      cpu time            0.18 seconds
+      
+
+90         title1 "Figure 2. Screening Callback Rate by Outside Prior Imaging Availability in EHR";
+91         footnote1 "Demonstrates four-fold elevation in diagnostic recalls when external mammogram records are unavailable (34.5% vs. 8.7%).";
+92         proc sgplot data=WORK.bc_study;
+93             vbar Prior_Imaging_Available / group=Callback_Required groupdisplay=cluster stat=pct
+94                                            datalabel dataskin=gloss;
+95             yaxis label="Recall / Callback Rate (%)" grid values=(0 to 40 by 5);
+96             xaxis label="Availability of Outside Prior Breast Imaging in EHR";
+97             keylegend / title="Callback Required?" position=topright;
+98         run;
+99         footnote;
+
+NOTE: Rendering SGPLOT graph to output file Final_Project.html.
+NOTE: The PROCEDURE SGPLOT used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.16 seconds
+      
+
+100        title1 "Crude Logistic Regression: Association Between Rural Residence and Up-to-Date Screening";
+101        proc logistic data=WORK.bc_study descending;
+102            class Rural_Urban (ref='Urban Residence') / param=ref;
+103            model Up_To_Date_Screening = Rural_Urban / clodds=wald;
+104        run;
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 500 observations read from the data set WORK.BC_STUDY.
+NOTE: 500 observations were used in the analysis.
+NOTE: The PROCEDURE LOGISTIC used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.06 seconds
+      
+
+105        title1 "Adjusted Logistic Regression: Multivariable Quality Improvement Model";
+106        proc logistic data=WORK.bc_study descending;
+107            class Rural_Urban (ref='Urban Residence')
+108                  Insurance (ref='Commercial')
+109                  Annual_Wellness_Visit (ref='Yes / Up to Date')
+110                  No_Show_History (ref='0') / param=ref;
+111            model Up_To_Date_Screening = Rural_Urban Age Insurance Annual_Wellness_Visit No_Show_History / clodds=wald;
+112        run;
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 500 observations read from the data set WORK.BC_STUDY.
+NOTE: 500 observations were used in the analysis.
+NOTE: The PROCEDURE LOGISTIC used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.08 seconds
+      
+
+113        ods html close;
+NOTE: ODS HTML5(CHROME) printed to file Final_Project.html.
+
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, North Carolina 27513-2414, USA.
+NOTE: The SAS System used:
+      real time           1.12 seconds
+      cpu time            0.85 seconds
