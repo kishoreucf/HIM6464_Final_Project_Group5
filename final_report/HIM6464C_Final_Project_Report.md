@@ -189,6 +189,16 @@ The real-world Harvard case study provides a sobering warning: an automated EHR 
 
 Our dataset reveals identical systemic vulnerabilities: 44.4% of patients with outside imaging lack records in our EHR, and 11.0% of records have documented data quality issues, disproportionately concentrated in rural clinics (17.1% vs. 7.9% in urban clinics). In our cohort, 118 patients had missed screening opportunities. Without automated closed-loop tracking between radiology orders, completed scans, radiologist alerts, and primary care follow-up, our health system remains severely exposed to similar delayed-diagnosis malpractice claims.
 
+### 3.5 Clinical Considerations and Opportunities for Improvement
+
+In our dataset, 124 patients had received imaging outside the health system, and 55 of those records were not available in the EHR. This raises the question of how many patients identified as overdue for screening may have actually completed their mammograms elsewhere. Without verifying that information, we risk making decisions based on an incomplete picture of patient care.
+
+From a quality improvement standpoint, an important first step would be to develop a process for verifying outside imaging before scheduling additional screenings. This could involve contacting the patient, requesting records from outside providers, or checking available health information exchange systems. It would also be helpful to track how often missing records are identified and how long it takes to obtain them.
+
+It will be necessary to look more closely at whether missing information affects rural and urban patients differently. Our analysis identified lower screening rates among rural patients, but we should be careful about assuming that all of this difference is related to access to care. If rural patients are more likely to receive imaging outside the health system, incomplete documentation could potentially influence the results. Additional analysis would be needed to determine whether that is happening.
+
+Ultimately, I think this project demonstrates why healthcare organizations need to evaluate both the quality of care being provided and the quality of the data being used to measure it. Improving screening rates is important, but making sure our data accurately reflects what is happening with patients is just as important.
+
 ---
 
 ## Part 4: Executive Recommendation Brief for Organizational Leadership
