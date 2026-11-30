@@ -11,7 +11,7 @@
 ## 1. Executive Summary and Statement of the Problem
 Our regional healthcare system faces a pressing clinical quality disparity and an urgent electronic health record (EHR) data vulnerability. Across our eight primary care clinics (Clinics A through H), overall breast cancer screening compliance among eligible female patients aged 40–74 stands at 76.4% (382 of 500 patients), falling short of our 80.0% organizational quality target. More concerning is the pronounced geographic divide: patients residing in urban zip codes achieve a 79.4% screening adherence rate, whereas rural-dwelling patients attain only 70.6%—an 8.8 percentage-point gap. 
 
-Our consulting team conducted multivariable logistic regression modeling to isolate the drivers of this disparity. After controlling for patient age, primary insurance payer, annual wellness visit completion, and prior clinic missed appointments (no-shows), **rural residence independently reduces the odds of being up-to-date on breast cancer screening by 40.6% (Adjusted Odds Ratio [aOR] = 0.594, 95% Confidence Interval [CI]: 0.385–0.916, p = 0.0185)**. These findings corroborate empirical research by Sprague et al. (2021), which established that rural populations encounter substantial structural barriers, including long travel distances to dedicated imaging centers, severe shortages of breast imaging specialists, and fragmented care coordination between rural primary care outposts and tertiary health systems.
+Our consulting team conducted multivariable logistic regression modeling to isolate the drivers of this disparity. After controlling for patient age, primary insurance payer, annual wellness visit completion, and prior clinic missed appointments (no-shows), **rural residence was associated with 40.6% lower odds of being up-to-date on breast cancer screening (Adjusted Odds Ratio [aOR] = 0.594, 95% Confidence Interval [CI]: 0.385–0.916, p = 0.0185)**. These findings corroborate empirical research by Sprague et al. (2021), which established that rural populations encounter substantial structural barriers, including long travel distances to dedicated imaging centers, severe shortages of breast imaging specialists, and fragmented care coordination between rural primary care outposts and tertiary health systems.
 
 Compounding this geographic disparity is a severe health informatics breakdown regarding external diagnostic data. Nearly a quarter of our screening cohort (24.8%, n = 124) previously obtained mammograms at facilities outside our health network. However, our EHR failed to capture or make available prior records for 44.4% of these patients (n = 55). As a direct result, **radiologists recalled patients with missing prior films at more than four times the rate of patients with accessible records (34.5% vs. 8.7%)**. 
 
@@ -42,19 +42,27 @@ Because high-quality clinical care depends fundamentally upon data integrity, le
 ---
 
 ## 4. Key Performance Metrics for Leadership Monitoring
-To ensure accountability, leadership and the Quality Improvement Committee should monitor three balanced scorecard metrics on a monthly executive dashboard:
 
-| Key Performance Metric | Why It Matters | Desired Direction & Target |
-| :--- | :--- | :--- |
-| **1. Rural Breast Cancer Screening Rate** | Measures equitable delivery of preventive oncology services and organizational compliance with NCQA HEDIS BCS-E quality specifications. | **Increase** from 70.6% to &ge;80.0% across all rural network clinics. |
-| **2. Screening Recall / Callback Rate** | High recall rates indicate diagnostic inefficiency, excessive patient anxiety, and unnecessary healthcare costs from missing prior comparison films. | **Decrease** from 34.5% (in patients with external imaging) to &le;10.0% overall. |
-| **3. External Prior Imaging Ingestion Rate via HIE** | Measures the operational success of interoperability pipelines in delivering prior films prior to radiologist review. | **Increase** from 55.6% to &ge;95.0% of outside prior imaging records ingested before appointment. |
+To determine if the recommended interventions are working, we would recommend that leadership monitor the following three metrics. It will be important to define how each measure is calculated so that we can consistently track changes over time.
+
+| Key Performance Metric | How It Is Measured | Why It Matters | Desired Direction & Target |
+| :--- | :--- | :--- | :--- |
+| **1. Rural Breast Cancer Screening Rate** | Rural patients up-to-date on screening divided by the total number of eligible rural patients. | Helps determine if we are improving screening rates among rural patients and closing the gap between rural and urban populations. | **Increase** from 70.6% (120/170) to ≥80%. |
+| **2. Overall Patient Callback Rate** | Patients requiring a callback divided by the total number of patients in the study cohort. | Helps identify opportunities to reduce unnecessary testing, patient anxiety, and healthcare costs. | **Decrease** from 11.2% (56/500) to ≤10%. |
+| **3. External Prior Imaging Availability** | Patients with available outside imaging records divided by the total number of patients who had imaging completed outside the health system. | Helps determine if we are getting better at obtaining outside records and if our EHR data more accurately reflects the care patients have received. | **Increase** from 55.6% (69/124) to ≥95%. |
+
+We would recommend reviewing these measures monthly. It would also be helpful to continue looking at callback rates separately for patients with and without access to prior imaging. This could help us determine if our efforts to obtain outside records are making a difference.
+
+One thing we need to be careful about is assuming that a lower callback rate is always a good thing. While we want to reduce unnecessary testing, we do not want to discourage appropriate follow-up when there is a legitimate clinical concern. We may also need to adjust our proposed targets as we learn more about the organization's performance.
+
 
 ---
 
 ## 5. Final Strategic Recommendation
-We strongly recommend that the Chief Quality Officer and the Quality Improvement Committee authorize immediate capital and operational investment to fund this comprehensive initiative. 
 
-The business and clinical justifications are clear. First, achieving our 80% screening target across both rural and urban clinics safeguards substantial value-based quality incentive revenues under Medicare Shared Savings and commercial payer contracts. Second, reducing our diagnostic callback rate from 34.5% to under 10% through automated outside record retrieval avoids tens of thousands of dollars in redundant, non-reimbursable diagnostic imaging and eliminates profound psychological distress for hundreds of female patients. Third, implementing closed-loop EHR diagnostic tracking provides vital, indispensable legal protection against delayed-diagnosis malpractice claims that mirror the catastrophic Harvard case study. 
+Based on our findings, we recommend that the Chief Quality Officer and Quality Improvement Committee invest resources in improving breast cancer screening participation and the availability of outside imaging records.
 
-Investing in mobile outreach, patient navigation, and bi-directional EHR image exchange simultaneously advances health equity, enhances data validity, and establishes our health system as a high-reliability healthcare leader.
+From a quality improvement standpoint, we believe there is an opportunity to address both access to care and the accuracy of the data being used to measure performance. Improving screening participation among rural patients could help reduce the disparities identified in our analysis. Improving access to outside imaging records may also help reduce unnecessary testing, improve the patient experience, and make better use of available healthcare resources.
+
+We  recommend implementing these interventions in phases and monitoring their effectiveness over the next year. This would allow leadership to evaluate which interventions are having the greatest impact before committing additional resources. It would also be important to monitor patient safety, healthcare costs, and the accuracy of EHR reporting throughout this process.
+
