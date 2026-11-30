@@ -152,13 +152,18 @@ To examine unadjusted associations with breast cancer screening compliance, cros
 *\* Denotes statistically significant parameter estimate at $\alpha = 0.05$.*
 
 #### Statistical Narrative & Synthesized Interpretation
-The multivariable logistic regression confirms that rural residence remains an independent, statistically significant negative predictor of screening compliance even after adjusting for demographic, socioeconomic, and encounter-level covariates. Rural patients have **40.6% lower odds of being up-to-date on screening compared to urban peers (aOR = 0.594, 95% CI: 0.385–0.916, p = 0.0185)**. The strengthening of the odds ratio from crude (0.623) to adjusted (0.594) demonstrates that rural geography exerts a true independent barrier beyond insurance status or clinic attendance.
+After adjusting for age, insurance type, annual wellness visits, and missed appointments, rural patients continued to have significantly lower odds of being up-to-date on breast cancer screening. The adjusted model showed that rural patients had 40.6% lower odds of being up-to-date on screening compared to urban patients (aOR = 0.594, 95% CI: 0.385–0.916, p = 0.0185). While these findings suggest that geography may play a role in screening participation, we cannot conclude that rural residence itself is the cause of lower screening rates. Other factors that were not captured in the dataset may also contribute to this difference.
 
 Additional independent predictors demonstrate crucial clinical targets:
 1. *Annual Wellness Visits:* Patients who did not complete an annual wellness visit had 35.9% lower odds of being screened ($\text{aOR} = 0.641, p = 0.0490$), highlighting the annual wellness visit as an essential clinical vehicle for preventive cancer screening orders.
 2. *Chronic No-Shows:* Patients with 2 missed appointments in the prior year had 48.2% lower odds of screening ($\text{aOR} = 0.518, p = 0.0200$), identifying appointment non-adherence as a strong behavioral marker for screening failure.
 3. *Payer Status:* Medicaid recipients showed a near-significant 42.4% reduction in screening odds relative to commercially insured patients ($\text{aOR} = 0.576, p = 0.0521$), whereas patient age across the 40–74 eligibility window was not a significant predictor ($p = 0.6247$).
+### 2.5 Interpretation and Limitations of the Statistical Findings
+While the difference in screening rates between rural and urban patients was statistically significant, it is also important to consider what this means from a quality improvement standpoint. The 8.8 percentage-point difference suggests there is an opportunity to improve screening participation among rural patients. It is important to note that the 40.6% difference in odds does not mean rural patients were 40.6% less likely to complete screening.
 
+Although we accounted for several patient characteristics in our analysis, there are other factors that could influence screening participation that were not included in the dataset. These include transportation availability, distance to screening facilities, socioeconomic status, health literacy, and access to local healthcare services. Having access to this information could help us better understand why these differences exist.
+
+Another limitation is that our analysis included only 500 patients across eight clinics. We should be cautious about assuming these findings would be representative of other healthcare systems or rural populations. While the results provide a good starting point for identifying areas of opportunity, further investigation would help determine which interventions would be most beneficial for this patient population.
 ---
 
 ## Part 3: EHR Data Validity Assessment
