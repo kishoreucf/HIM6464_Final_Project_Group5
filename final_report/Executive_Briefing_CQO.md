@@ -22,11 +22,15 @@ This diagnostic inefficiency carries immense clinical, financial, and legal peri
 ## 2. Recommended Evidence-Based Interventions
 To resolve physical access obstacles and repair fragmented clinical communication, we recommend three coordinated, high-impact interventions:
 
+To address geographic barriers, improve screening participation, and strengthen clinical information exchange, we recommend three coordinated quality improvement interventions.
+
 | Intervention | Evidence Supporting Recommendation | Expected Operational & Clinical Benefit |
 | :--- | :--- | :--- |
-| **1. Mobile Mammography & Rural Community Hubs** | Sprague et al. (2021) demonstrated that deploying mobile digital mammography vans to rural community hubs eliminates the 40+ mile travel burden and brings screening directly into underserved geographic pockets. | Increases rural screening compliance from 70.6% to &ge;80.0%, closing the geographic disparity gap within 12 months. |
-| **2. Centralized EHR Patient Navigation & Automated Scheduling** | Hendren et al. (2014) and CDC evidence show that personalized nurse navigation combined with automated SMS/phone appointment reminders significantly reduces clinic no-shows and overcomes barrier perceptions. | Reduces clinic no-shows by 40% and captures the 118 patients flagged with missed screening opportunities. |
-| **3. Automated Closed-Loop EHR Imaging Tracking & Outside PACS Query** *(Health Informatics Focus)* | Directly mitigates the failure mode identified in the Harvard EHR malpractice case by implementing bi-directional HIE queries to automatically harvest external DICOM images and flag unreviewed abnormal findings. | Reduces the outside-imaging callback rate from 34.5% down to &lt;10%, eliminating duplicate imaging and preventing missed interval cancers. |
+| **1. Mobile Mammography & Rural Community Outreach** | Sprague et al. (2021) identified geographic distance and healthcare access barriers affecting breast cancer control in rural populations. The Community Preventive Services Task Force (CPSTF) recommends reducing structural barriers to breast cancer screening, including through mobile mammography services. | Improve access to screening services, reduce transportation barriers, and support progress toward the organizational rural screening target of 80%. |
+| **2. EHR-Based Patient Navigation & Automated Appointment Reminders** | The CPSTF found that patient navigation interventions increased breast cancer screening by a median of 12 percentage points across 11 studies. Our regression analysis also identified missed appointments and lack of annual wellness visits as factors associated with lower screening odds. | Improve appointment adherence and screening participation through personalized outreach, scheduling assistance, and verification of screening status among the 118 patients identified as not up-to-date. |
+| **3. External Imaging Reconciliation & Closed-Loop EHR Follow-Up (Health Informatics Focus)** | Our analysis identified higher callback rates among patients with unavailable external imaging compared with those whose records were accessible (34.5% vs. 8.7%). The assigned Harvard EHR case study also highlights the patient safety risks associated with failures in clinical information communication. | Improve access to prior imaging, reduce potentially avoidable callbacks and repeat testing, strengthen care coordination, and reduce the risk of delayed diagnosis. |
+
+The effectiveness of these interventions should be evaluated using organizational performance data. Published research findings should not be interpreted as guaranteed outcomes for our healthcare system.
 
 ---
 
