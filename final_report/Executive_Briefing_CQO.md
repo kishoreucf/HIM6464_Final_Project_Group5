@@ -37,11 +37,23 @@ The effectiveness of these interventions should be evaluated using organizationa
 ## 3. Data Infrastructure & Health Informatics Recommendations
 Because high-quality clinical care depends fundamentally upon data integrity, leadership must commit capital and technical resources to two essential informatics enhancements:
 
-1. **Enterprise Health Information Exchange (HIE) & Digital Image Integration:**  
-   Our EHR and enterprise PACS must be integrated with regional HIE frameworks (e.g., CommonWell Health Alliance and Carequality) using automated HL7 and FHIR scheduling triggers. When an eligible patient schedules an annual wellness visit or mammogram, the EHR will automatically broadcast queries across connected outside imaging archives to harvest historical DICOM images and radiologist reports at least 72 hours prior to the appointment. Ingesting prior baselines electronically eliminates radiologist blind spots, restores true HEDIS compliance credit, and prevents unnecessary diagnostic callbacks.
+To improve the accuracy of EHR-derived quality measures and reduce patient safety risks, we recommend that leadership prioritize the following two health informatics improvements:
 
-2. **Automated EHR Closed-Loop Tracking & Diagnostic Escalation Engine:**  
-   To prevent communication breakdowns like the Harvard malpractice case, we must deploy an automated closed-loop tracking module within the EHR. This engine monitors the entire diagnostic sequence: screening order &rarr; completed imaging &rarr; radiologist BI-RADS categorization &rarr; patient notification &rarr; biopsy/follow-up scheduling. If an abnormal finding (BI-RADS 0, 4, or 5) does not have a documented follow-up order within 14 calendar days, automated high-priority alerts escalate directly to the primary care provider and quality nurse navigator, creating a transparent, auditable clinical safety net.
+1. **Enterprise Health Information Exchange (HIE) & Digital Imaging Integration:**
+
+   Strengthen interoperability between the organization's EHR, Picture Archiving and Communication System (PACS), and external healthcare organizations. Establish standardized workflows for identifying, requesting, retrieving, and reconciling outside mammography reports and images before scheduled screening appointments. Where technically feasible, utilize interoperability standards such as HL7 FHIR and DICOM to support electronic information exchange. Manual record retrieval should remain available when electronic exchange is not possible.
+
+   Improving access to prior imaging may reduce unnecessary callbacks and repeat testing while improving the completeness and accuracy of breast cancer screening quality measures. Leadership should also routinely monitor missing imaging records and the effectiveness of record retrieval processes.
+
+2. **Closed-Loop EHR Results Management & Diagnostic Escalation:**
+
+   Implement an EHR-based tracking system that monitors the diagnostic process from the initial imaging order through report finalization, provider review, patient notification, diagnostic follow-up, and documented clinical resolution.
+
+   To address patient safety concerns highlighted in the Harvard EHR case study, automated final-result notifications should not be generated from incomplete or unfinalized imaging reports. The system should also generate alerts for incomplete reports, unacknowledged results, and overdue follow-up activities. Escalation timelines should be based on BI-RADS classifications and established clinical protocols rather than a single standardized timeframe.
+
+   Assigning clear accountability to healthcare providers and patient navigators, along with routine auditing of automated EHR workflows, may reduce the risk of communication failures and delayed diagnoses.
+
+These improvements would support more reliable organizational decision-making, strengthen care coordination, and improve patient safety.
 
 ---
 
