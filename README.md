@@ -32,11 +32,20 @@ Acting as health analytics consultants for a regional health system comprising e
 ---
 
 ## 4. Key Analytic Findings
-1. **Screening Disparity:** Urban patients achieved a 79.4% screening rate, whereas rural patients attained only 70.6% ($p = 0.0288$), falling short of the 80.0% institutional quality benchmark.
-2. **Crude Logistic Regression:** Rural residence was associated with 37.7% lower odds of being screened ($\text{Crude OR} = 0.623, 95\%\text{ CI: } 0.407–0.952, p = 0.0288$).
-3. **Multivariable Adjusted Logistic Regression:** After controlling for age, insurance, annual wellness visits, and no-shows, rural patients experienced a **40.6% reduction in screening odds ($\text{Adjusted OR} = 0.594, 95\%\text{ CI: } 0.385–0.916, p = 0.0185$)**.
-4. **Encounter Drivers:** Missing an annual wellness visit reduced screening odds by 35.9% ($\text{aOR} = 0.641, p = 0.0490$), while 2 prior missed appointments reduced screening odds by 48.2% ($\text{aOR} = 0.518, p = 0.0200$).
-5. **EHR Data Interoperability & Harvard Case Link:** While 24.8% of patients had outside mammograms, 44.4% of those records were missing from our EHR. When external imaging was unavailable, **patient callback rates spiked four-fold to 34.5%** (vs. 8.7% when available), causing unnecessary diagnostic testing, patient anxiety, and legal risk.
+
+1. **Overall Screening Performance:** Breast cancer screening adherence was 76.4% (382 of 500 patients), falling below the organizational quality benchmark of 80.0%.
+
+2. **Screening Disparity:** Urban patients achieved a screening rate of 79.4%, compared with 70.6% among rural patients, representing a statistically significant 8.8 percentage-point disparity (`p = 0.0288`).
+
+3. **Crude Logistic Regression:** Rural residence was associated with 37.7% lower odds of being up-to-date on breast cancer screening (`Crude OR = 0.623, 95% CI: 0.407–0.952, p = 0.0288`).
+
+4. **Multivariable Adjusted Logistic Regression:** After controlling for age, insurance type, annual wellness visits, and missed appointments, rural residence remained associated with **40.6% lower odds of being up-to-date on breast cancer screening** (`aOR = 0.594, 95% CI: 0.385–0.916, p = 0.0185`).
+
+5. **Additional Predictors:** Patients who did not complete an annual wellness visit had 35.9% lower adjusted odds of screening (`aOR = 0.641, p = 0.0490`), while patients with two prior missed appointments had 48.2% lower adjusted odds (`aOR = 0.518, p = 0.0200`).
+
+6. **EHR Data Interoperability:** Among the 124 patients (24.8%) who received imaging outside the healthcare system, 55 (44.4%) had unavailable external imaging records. Callback rates were substantially higher among patients with unavailable prior imaging (34.5%) compared with those whose records were available (8.7%). The overall patient callback rate was 11.2%.
+
+7. **Clinical and Quality Improvement Implications:** These findings highlight opportunities to improve rural screening access, patient engagement, external imaging availability, and EHR-based diagnostic follow-up. The observed statistical associations do not establish causation, and additional research is needed to evaluate the effectiveness of proposed interventions.
 
 ---
 
