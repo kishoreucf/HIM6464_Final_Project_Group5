@@ -212,19 +212,25 @@ Ultimately, I think this project demonstrates why healthcare organizations need 
 *(The complete 1,000-word Executive Briefing addressed to the Chief Quality Officer and Quality Improvement Committee is filed in [Executive_Briefing_CQO.md](file:///f:/Projects/HIM6464_Final_Project_Group5/final_report/Executive_Briefing_CQO.md).)*
 
 #### Key Strategic Highlights:
-1. **Primary Problem:** Rural patients face an 8.8 percentage-point screening disparity (70.6% vs. 79.4%), resulting in 40.6% lower screening odds ($\text{aOR} = 0.594, p = 0.0185$). Missing outside imaging creates an intolerable 34.5% callback rate.
+1. **Primary Problem:** Rural patients experience an 8.8 percentage-point screening disparity (70.6% vs. 79.4%) and have 40.6% lower adjusted odds of being up-to-date on breast cancer screening (aOR = 0.594, p = 0.0185). Missing external imaging records were associated with higher callback rates (34.5% vs. 8.7%).
+
 2. **Three Evidence-Based Interventions:**
-   * *Intervention 1:* Mobile Mammography & Rural Community Hubs (eliminates travel burden, increases rural screening to $\ge 80\%$).
-   * *Intervention 2:* Centralized EHR Patient Navigation & Automated Scheduling (reduces no-shows by 40%, engages 118 missed opportunities).
-   * *Intervention 3 (Health Informatics):* Automated Closed-Loop EHR Imaging Tracking & Outside PACS Query (mitigates Harvard case failure mode, cuts callback rate to $<10\%$).
+   * *Intervention 1:* Mobile Mammography & Rural Community Outreach — Improve access to screening services and reduce transportation barriers (Sprague et al., 2021; Community Preventive Services Task Force).
+   * *Intervention 2:* EHR-Based Patient Navigation & Automated Appointment Reminders — Improve screening participation, appointment adherence, and outreach to patients identified as not up-to-date on screening (Community Preventive Services Task Force).
+   * *Intervention 3 (Health Informatics):* External Imaging Reconciliation & Closed-Loop EHR Follow-Up — Improve access to prior imaging, reduce potentially avoidable callbacks, and reduce the risk of delayed diagnoses.
+
 3. **Two Data Infrastructure Improvements:**
-   * Enterprise Health Information Exchange (HIE) & DICOM Image Exchange integration (CommonWell/Carequality) with automated 72-hour pre-encounter query triggers.
-   * EHR Closed-Loop Tracking & Diagnostic Alert Escalation Engine with 14-day unreviewed abnormal result triggers.
+   * Strengthen Health Information Exchange (HIE) and digital imaging interoperability through standardized external record retrieval and reconciliation workflows.
+   * Implement closed-loop EHR results management with report finalization safeguards, automated alerts, clinically appropriate escalation timelines, and documented diagnostic resolution.
+
 4. **Three Balanced Scorecard Metrics:**
-   * Rural Breast Cancer Screening Rate (Target: $\ge 80.0\%$, Direction: Increase).
-   * Screening Recall / Callback Rate (Target: $\le 10.0\%$, Direction: Decrease from 34.5%).
-   * External Prior Imaging Ingestion Rate via HIE (Target: $\ge 95.0\%$, Direction: Increase from 55.6%).
-5. **Final Leadership Recommendation:** Invest organizational capital immediately to secure value-based reimbursement incentives, eliminate redundant diagnostic waste, and insulate the health system against delayed-diagnosis malpractice liabilities.
+   * Rural Breast Cancer Screening Rate (Baseline: 70.6%; Target: ≥80%; Direction: Increase).
+   * Overall Patient Callback Rate (Baseline: 11.2%; Target: ≤10%; Direction: Decrease while maintaining appropriate clinical follow-up).
+   * External Prior Imaging Availability (Baseline: 55.6%; Target: ≥95%; Direction: Increase).
+
+5. **Final Leadership Recommendation:** Invest organizational resources in evidence-based screening interventions and EHR infrastructure improvements. Implement these strategies in phases and evaluate their effectiveness using organizational performance and patient safety measures.
+
+The proposed performance targets represent organizational quality improvement goals rather than guaranteed intervention outcomes.
 
 ---
 
