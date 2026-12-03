@@ -1,210 +1,700 @@
-1                                                          The SAS System                             09:15 Monday, November 16, 2026
-
-NOTE: Copyright (c) 2016-2023 by SAS Institute Inc., Cary, NC, USA. 
-NOTE: SAS (r) Proprietary Software 9.4 (TS1M7) 
-      Licensed to SAS ONDEMAND FOR ACADEMICS, Site 70209412.
-NOTE: This session is executing on the Linux 3.10.0-1160.99.1.el7.x86_64 (LIN X64) platform.
-
-NOTE: Analytical products available in this session include:
-      SAS/STAT 15.2
-      SAS/GRAPH 9.4_M7
-      SAS/ETS 15.2
-
-NOTE: SAS initialization used:
-      real time           0.08 seconds
-      cpu time            0.05 seconds
-      
-1          /*************************************************************************/
-2          /* HIM 6464C Final Project                                               */
-3          /* Evidence-Based Quality Improvement Analytics Project                  */
-4          /* Group 5                                                               */
-5          /* GitHub URL: https://github.com/kishoreucf/HIM6464_Final_Project_Group5 */
-6          /*************************************************************************/
-7          
-8          %let sas_path = /home/u6464005/HIM6464;
-9          libname final "&sas_path";
-NOTE: Libref FINAL was successfully assigned as follows: 
-      Engine:        V9 
-      Physical Name: /home/u6464005/HIM6464
-10         
-11         proc format;
-12             value $ynfmt
-13                 'Yes' = 'Yes / Up to Date'
-14                 'No'  = 'No / Not Up to Date';
-15             value $geo
-16                 'Rural' = 'Rural Residence'
-17                 'Urban' = 'Urban Residence';
-18             value $avail
-19                 'Yes' = 'Available via HIE/Records'
-20                 'No'  = 'Missing / Unavailable'
-21                 'N/A' = 'No External Imaging (In-System Only)';
-22         run;
-
-NOTE: Format $YNFMT has been output.
-NOTE: Format $GEO has been output.
-NOTE: Format $AVAIL has been output.
-NOTE: PROCEDURE FORMAT used (Total process time):
-      real time           0.01 seconds
-      cpu time            0.01 seconds
-      
-
-23         data WORK.bc_study;
-24             set final.bc;
-25             
-26             label Patient_ID                   = 'Patient Identification Number'
-27                   Age                          = 'Patient Age (Years)'
-28                   Race_Ethnicity               = 'Self-Reported Race/Ethnicity'
-29                   Insurance                    = 'Primary Health Insurance Payer'
-30                   Rural_Urban                  = 'Geographic Residence'
-31                   Clinic_ID                    = 'Primary Care Clinic Site'
-32                   Annual_Wellness_Visit        = 'Annual Wellness Visit Completed'
-33                   No_Show_History              = 'Missed Appointments in Prior Year'
-34                   PCP_Assigned                 = 'Primary Care Provider Assigned'
-35                   Reminder_Sent                = 'Screening Reminder Distributed'
-36                   Up_To_Date_Screening         = 'Current Breast Cancer Screening'
-37                   Prior_Imaging_Outside_System = 'Prior Imaging Outside Health System'
-38                   Prior_Imaging_Available      = 'Outside Imaging Available in EHR'
-39                   Callback_Required            = 'Screening Recall / Callback Required'
-40                   Additional_Imaging           = 'Diagnostic Workup / Additional Imaging'
-41                   Biopsy_Recommended           = 'Biopsy Recommended Post-Imaging'
-42                   Follow_Up_Completed          = 'Recommended Clinical Follow-Up Completed'
-43                   HIE_Connected                = 'Facility Connected to Regional HIE'
-44                   Imaging_Record_Complete      = 'Breast Imaging History Complete in EHR'
-45                   EHR_Data_Validated           = 'EHR Clinical Data Formally Validated'
-46                   Missed_Screening_Opportunity = 'Missed Clinical Screening Opportunity'
-47                   Potential_Data_Quality_Issue = 'Identified Data Completeness Issue';
-48             
-49             format Rural_Urban $geo.
-50                    Up_To_Date_Screening $ynfmt.
-51                    Prior_Imaging_Available $avail.;
-52         run;
-
-NOTE: There were 500 observations read from the data set FINAL.BC.
-NOTE: The data set WORK.BC_STUDY has 500 observations and 22 variables.
-NOTE: DATA statement used (Total process time):
-      real time           0.02 seconds
-      cpu time            0.02 seconds
-      
-
-53         ods html path="&sas_path"
-54                  file="Final_Project.html"
-55                  style=htmlblue;
-NOTE: Writing HTML5(CHROME) Body file: Final_Project.html
-
-56         title1 "Table 1A. Demographic Profile: Continuous Measures (Age)";
-57         proc means data=WORK.bc_study n mean std median min max maxdec=2;
-58             var Age;
-59         run;
-
-NOTE: Multiple concurrent threads will be used to perform summarization. A maximum of 4 threads will be used.
-NOTE: The PROCEDURE MEANS used (Total process time):
-      real time           0.04 seconds
-      cpu time            0.03 seconds
-      
-
-60         title1 "Table 1B. Study Population Baseline Characteristics (N = 500)";
-61         proc freq data=WORK.bc_study;
-62             tables Rural_Urban 
-63                    Race_Ethnicity 
-64                    Insurance 
-65                    Clinic_ID 
-66                    Annual_Wellness_Visit 
-67                    No_Show_History 
-68                    PCP_Assigned 
-69                    Reminder_Sent 
-70                    Up_To_Date_Screening 
-71                    Prior_Imaging_Outside_System 
-72                    Prior_Imaging_Available 
-73                    Callback_Required 
-74                    Potential_Data_Quality_Issue / nocum;
-75         run;
-
-NOTE: There were 500 observations read from the data set WORK.BC_STUDY.
-NOTE: The PROCEDURE FREQ used (Total process time):
-      real time           0.05 seconds
-      cpu time            0.05 seconds
-      
-
-76         title1 "Table 2. Cross-Tabulation of Screening Adherence by Geographic Residence and Clinic Covariates";
-77         proc freq data=WORK.bc_study;
-78             tables (Rural_Urban Insurance Annual_Wellness_Visit No_Show_History Prior_Imaging_Outside_System Potential_Data_Quality_Issue) * Up_To_Date_Screening 
-79                    / chisq relrisk nocol nopercent;
-80         run;
-
-NOTE: There were 500 observations read from the data set WORK.BC_STUDY.
-NOTE: The PROCEDURE FREQ used (Total process time):
-      real time           0.06 seconds
-      cpu time            0.05 seconds
-      
-
-81         title1 "Figure 1. Breast Cancer Screening Adherence Rates by Geographic Residence";
-82         footnote1 "Note: Regional Health System Target Benchmark = 80%. Urban screening: 79.4%; Rural screening: 70.6% (p = 0.0288).";
-83         proc sgplot data=WORK.bc_study;
-84             vbar Rural_Urban / group=Up_To_Date_Screening groupdisplay=cluster stat=pct
-85                                datalabel dataskin=gloss fillattrs=(transparency=0.1);
-86             yaxis label="Percentage of Population (%)" grid values=(0 to 100 by 10);
-87             xaxis label="Geographic Residence Classification";
-88             keylegend / title="Screening Status" position=topright;
-89         run;
-
-NOTE: Rendering SGPLOT graph to output file Final_Project.html.
-NOTE: The PROCEDURE SGPLOT used (Total process time):
-      real time           0.22 seconds
-      cpu time            0.18 seconds
-      
-
-90         title1 "Figure 2. Screening Callback Rate by Outside Prior Imaging Availability in EHR";
-91         footnote1 "Demonstrates four-fold elevation in diagnostic recalls when external mammogram records are unavailable (34.5% vs. 8.7%).";
-92         proc sgplot data=WORK.bc_study;
-93             vbar Prior_Imaging_Available / group=Callback_Required groupdisplay=cluster stat=pct
-94                                            datalabel dataskin=gloss;
-95             yaxis label="Recall / Callback Rate (%)" grid values=(0 to 40 by 5);
-96             xaxis label="Availability of Outside Prior Breast Imaging in EHR";
-97             keylegend / title="Callback Required?" position=topright;
-98         run;
-99         footnote;
-
-NOTE: Rendering SGPLOT graph to output file Final_Project.html.
-NOTE: The PROCEDURE SGPLOT used (Total process time):
-      real time           0.19 seconds
-      cpu time            0.16 seconds
-      
-
-100        title1 "Crude Logistic Regression: Association Between Rural Residence and Up-to-Date Screening";
-101        proc logistic data=WORK.bc_study descending;
-102            class Rural_Urban (ref='Urban Residence') / param=ref;
-103            model Up_To_Date_Screening = Rural_Urban / clodds=wald;
-104        run;
-
-NOTE: Convergence criterion (GCONV=1E-8) satisfied.
-NOTE: There were 500 observations read from the data set WORK.BC_STUDY.
-NOTE: 500 observations were used in the analysis.
-NOTE: The PROCEDURE LOGISTIC used (Total process time):
-      real time           0.07 seconds
-      cpu time            0.06 seconds
-      
-
-105        title1 "Adjusted Logistic Regression: Multivariable Quality Improvement Model";
-106        proc logistic data=WORK.bc_study descending;
-107            class Rural_Urban (ref='Urban Residence')
-108                  Insurance (ref='Commercial')
-109                  Annual_Wellness_Visit (ref='Yes / Up to Date')
-110                  No_Show_History (ref='0') / param=ref;
-111            model Up_To_Date_Screening = Rural_Urban Age Insurance Annual_Wellness_Visit No_Show_History / clodds=wald;
-112        run;
-
-NOTE: Convergence criterion (GCONV=1E-8) satisfied.
-NOTE: There were 500 observations read from the data set WORK.BC_STUDY.
-NOTE: 500 observations were used in the analysis.
-NOTE: The PROCEDURE LOGISTIC used (Total process time):
-      real time           0.09 seconds
-      cpu time            0.08 seconds
-      
-
-113        ods html close;
-NOTE: ODS HTML5(CHROME) printed to file Final_Project.html.
-
-NOTE: SAS Institute Inc., SAS Campus Drive, Cary, North Carolina 27513-2414, USA.
-NOTE: The SAS System used:
-      real time           1.12 seconds
-      cpu time            0.85 seconds
+ 
+ 1          OPTIONS NONOTES NOSTIMER NOSOURCE NOSYNTAXCHECK;
+ NOTE: ODS statements in the SAS Studio environment may disable some output features.
+ 69         
+ 70         /*************************************************************************/
+ 71         /* HIM 6464C Final Project                                               */
+ 72         /* Evidence-Based Quality Improvement Analytics Project - Group 5        */
+ 73         /* GitHub URL: https://github.com/kishoreucf/HIM6464_Final_Project_Group5 */
+ 74         /*************************************************************************/
+ 75         
+ 76         /* Set SAS OnDemand folder path */
+ 77         %let sas_path = /home/u64541413/sasuser.v94/HIM6464;
+ 78         libname final "&sas_path";
+ NOTE: Libref FINAL was successfully assigned as follows: 
+       Engine:        V9 
+       Physical Name: /home/u64541413/sasuser.v94/HIM6464
+ 79         
+ 80         /* Formats for reporting */
+ 81         proc format;
+ 82             value $ynfmt
+ 83                 'Yes' = 'Yes / Up to Date'
+ 84                 'No'  = 'No / Not Up to Date';
+ NOTE: Format $YNFMT is already on the library WORK.FORMATS.
+ NOTE: Format $YNFMT has been output.
+ 85             value $geo
+ 86                 'Rural' = 'Rural Residence'
+ 87                 'Urban' = 'Urban Residence';
+ NOTE: Format $GEO is already on the library WORK.FORMATS.
+ NOTE: Format $GEO has been output.
+ 88             value $avail
+ 89                 'Yes' = 'Available via HIE/Records'
+ 90                 'No'  = 'Missing / Unavailable'
+ 91                 'N/A' = 'No External Imaging (In-System Only)';
+ NOTE: Format $AVAIL is already on the library WORK.FORMATS.
+ NOTE: Format $AVAIL has been output.
+ 92         run;
+ 
+ NOTE: PROCEDURE FORMAT used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              243.59k
+       OS Memory           27296.00k
+       Timestamp           12/03/2026 11:42:52 AM
+       Step Count                        38  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     14
+       Page Swaps                        0
+       Voluntary Context Switches        0
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           32
+       
+ 
+ 93         
+ 94         /* Data preparation, labels, formats, and numeric indicator variables */
+ 95         data WORK.bc_study;
+ 96             set final.bc;
+ NOTE: Data file FINAL.BC.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 97         
+ 98             Screened_Num = (Up_To_Date_Screening = 'Yes');
+ 99             Callback_Num = (Callback_Required = 'Yes');
+ 100        
+ 101            label Patient_ID                   = 'Patient Identification Number'
+ 102                  Age                          = 'Patient Age (Years)'
+ 103                  Race_Ethnicity               = 'Self-Reported Race/Ethnicity'
+ 104                  Insurance                    = 'Primary Health Insurance Payer'
+ 105                  Rural_Urban                  = 'Geographic Residence'
+ 106                  Clinic_ID                    = 'Primary Care Clinic Site'
+ 107                  Annual_Wellness_Visit        = 'Annual Wellness Visit Completed'
+ 108                  No_Show_History              = 'Missed Appointments in Prior Year'
+ 109                  PCP_Assigned                 = 'Primary Care Provider Assigned'
+ 110                  Reminder_Sent                = 'Screening Reminder Distributed'
+ 111                  Up_To_Date_Screening         = 'Current Breast Cancer Screening'
+ 112                  Prior_Imaging_Outside_System = 'Prior Imaging Outside Health System'
+ 113                  Prior_Imaging_Available      = 'Outside Imaging Available in EHR'
+ 114                  Callback_Required            = 'Screening Recall / Callback Required'
+ 115                  Additional_Imaging           = 'Diagnostic Workup / Additional Imaging'
+ 116                  Biopsy_Recommended           = 'Biopsy Recommended Post-Imaging'
+ 117                  Follow_Up_Completed          = 'Recommended Clinical Follow-Up Completed'
+ 118                  HIE_Connected                = 'Facility Connected to Regional HIE'
+ 119                  Imaging_Record_Complete      = 'Breast Imaging History Complete in EHR'
+ 120                  EHR_Data_Validated           = 'EHR Clinical Data Formally Validated'
+ 121                  Missed_Screening_Opportunity = 'Missed Clinical Screening Opportunity'
+ 122                  Potential_Data_Quality_Issue = 'Identified Data Completeness Issue';
+ 123        
+ 124            format Rural_Urban $geo.
+ 125                   Up_To_Date_Screening $ynfmt.
+ 126                   Prior_Imaging_Available $avail.;
+ 127        run;
+ 
+ NOTE: There were 500 observations read from the data set FINAL.BC.
+ NOTE: The data set WORK.BC_STUDY has 500 observations and 24 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              1227.34k
+       OS Memory           27812.00k
+       Timestamp           12/03/2026 11:42:52 AM
+       Step Count                        39  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     94
+       Page Swaps                        0
+       Voluntary Context Switches        16
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           272
+       
+ 
+ 128        
+ 129        /* ODS HTML5 setup with inline images so the HTML file is self-contained */
+ 130        ods escapechar='^';
+ 131        ods graphics on / imagemap=off width=640px height=440px;
+ 132        ods html5 path="&sas_path"
+ 133                  file="Final_Project.html"
+ 134                  style=htmlblue
+ 135                  options(bitmap_mode='inline');
+ NOTE: Writing HTML5 Body file: Final_Project.html
+ 136        
+ 137        title;
+ 138        footnote;
+ 139        
+ 140        /*************************************************************************/
+ 141        /* PART 1: RESEARCH QUESTION                                             */
+ 142        /*************************************************************************/
+ 143        
+ 144        ods text = "^{style [fontweight=bold fontsize=16pt color=#112244] HIM 6464C Final Project: Breast Cancer Screening
+ 144      ! Quality Improvement Report}";
+ 145        ods text = "^{style [fontweight=bold fontsize=11pt color=#335588] Group 5 | GitHub Repository:
+ 145      ! https://github.com/kishoreucf/HIM6464_Final_Project_Group5}";
+ 146        ods text = "^{style [fontweight=bold fontsize=14pt color=#112244] Part 1: Research Question and Study Framework}";
+ 147        
+ 148        ods text = "^{style [fontweight=bold] Primary Research Question:} Are rural female patients aged 40 to 74 less likely
+ 148      ! than urban female patients to be up-to-date on breast cancer screening after adjusting for age, insurance type, annual
+ 148      ! wellness visit completion, and missed appointment history?";
+ 149        ods text = "^{style [fontweight=bold] Study Population:} Female patients aged 40 to 74 years (N = 500) eligible for
+ 149      ! routine breast cancer screening across 8 primary care clinics (Clinics A through H).";
+ 150        ods text = "^{style [fontweight=bold] Outcome Variable:} Up-to-date breast cancer screening status (Up_To_Date_Screening:
+ 150      !  Yes vs. No).";
+ 151        ods text = "^{style [fontweight=bold] Explanatory Variable:} Patient geographic residence (Rural_Urban: Rural vs.
+ 151      ! Urban).";
+ 152        ods text = "^{style [fontweight=bold] Covariates:} Age (years, 40-74), primary insurance (Commercial, Medicare, Medicaid,
+ 152      !  Uninsured), annual wellness visit (Yes vs. No), and prior year no-show history (0, 1, or 2 missed visits).";
+ 153        ods text = "^{style [fontweight=bold] Hypothesis:} Based on Sprague et al. (2021), rural patients face longer travel
+ 153      ! distances and fewer local imaging centers. We expect rural patients to have lower odds of being up-to-date on screening
+ 153      ! compared to urban patients (Odds Ratio < 1.0, p < 0.05), both before and after adjusting for other factors.";
+ 154        
+ 155        /*************************************************************************/
+ 156        /* PART 2: SAS ANALYTICS NOTEBOOK                                        */
+ 157        /*************************************************************************/
+ 158        
+ 159        title;
+ 160        footnote;
+ 161        ods text = "^{style [fontweight=bold fontsize=14pt color=#112244] Part 2: SAS Analytics Notebook and Statistical
+ 161      ! Results}";
+ 162        ods text = "^{style [fontweight=bold fontsize=11pt color=#2B5C8F] Section 2.1: Descriptive Analysis of Study Population}"
+ 162      ! ;
+ 163        
+ 164        /* Table 1A: Age summary */
+ 165        title1 "Table 1A. Demographic Profile: Patient Age (N = 500)";
+ 166        proc means data=WORK.bc_study n mean std median min max maxdec=2;
+ 167            var Age;
+ 168        run;
+ 
+ NOTE: There were 500 observations read from the data set WORK.BC_STUDY.
+ NOTE: PROCEDURE MEANS used (Total process time):
+       real time           0.02 seconds
+       user cpu time       0.02 seconds
+       system cpu time     0.01 seconds
+       memory              7573.62k
+       OS Memory           36288.00k
+       Timestamp           12/03/2026 11:42:52 AM
+       Step Count                        40  Switch Count  1
+       Page Faults                       0
+       Page Reclaims                     1739
+       Page Swaps                        0
+       Voluntary Context Switches        20
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           256
+       
+ 
+ 169        
+ 170        /* Table 1B: Categorical baseline frequencies */
+ 171        title1 "Table 1B. Study Population Baseline Characteristics (N = 500)";
+ 172        proc freq data=WORK.bc_study;
+ 173            tables Rural_Urban
+ 174                   Race_Ethnicity
+ 175                   Insurance
+ 176                   Clinic_ID
+ 177                   Annual_Wellness_Visit
+ 178                   No_Show_History
+ 179                   PCP_Assigned
+ 180                   Reminder_Sent
+ 181                   Up_To_Date_Screening
+ 182                   Prior_Imaging_Outside_System
+ 183                   Prior_Imaging_Available
+ 184                   Callback_Required
+ 185                   Potential_Data_Quality_Issue / nocum;
+ 186        run;
+ 
+ NOTE: There were 500 observations read from the data set WORK.BC_STUDY.
+ NOTE: PROCEDURE FREQ used (Total process time):
+       real time           0.13 seconds
+       user cpu time       0.13 seconds
+       system cpu time     0.00 seconds
+       memory              1833.98k
+       OS Memory           30624.00k
+       Timestamp           12/03/2026 11:42:52 AM
+       Step Count                        41  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     225
+       Page Swaps                        0
+       Voluntary Context Switches        18
+       Involuntary Context Switches      1
+       Block Input Operations            0
+       Block Output Operations           328
+       
+ 
+ 187        
+ 188        title;
+ 189        footnote;
+ 190        ods text = "^{style [fontweight=bold fontsize=11pt color=#2B5C8F] Section 2.2: Bivariate Cross-Tabulations}";
+ 191        
+ 192        /* Table 2A: Screening adherence by residence and covariates */
+ 193        title1 "Table 2A. Breast Cancer Screening Adherence by Residence and Patient Factors";
+ 194        proc freq data=WORK.bc_study;
+ 195            tables (Rural_Urban Insurance Annual_Wellness_Visit No_Show_History Prior_Imaging_Outside_System
+ 195      ! Potential_Data_Quality_Issue) * Up_To_Date_Screening
+ 196                   / chisq relrisk nocol nopercent;
+ 197        run;
+ 
+ NOTE: There were 500 observations read from the data set WORK.BC_STUDY.
+ NOTE: PROCEDURE FREQ used (Total process time):
+       real time           0.27 seconds
+       user cpu time       0.27 seconds
+       system cpu time     0.00 seconds
+       memory              2034.81k
+       OS Memory           31652.00k
+       Timestamp           12/03/2026 11:42:52 AM
+       Step Count                        42  Switch Count  4
+       Page Faults                       0
+       Page Reclaims                     284
+       Page Swaps                        0
+       Voluntary Context Switches        31
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           656
+       
+ 
+ 198        
+ 199        /* Table 2B: Callback rates by outside prior imaging availability */
+ 200        title1 "Table 2B. Screening Callback Rates by Outside Prior Imaging Availability";
+ 201        proc freq data=WORK.bc_study;
+ 202            tables Prior_Imaging_Available * Callback_Required / chisq nocol nopercent;
+ 203        run;
+ 
+ NOTE: There were 500 observations read from the data set WORK.BC_STUDY.
+ NOTE: PROCEDURE FREQ used (Total process time):
+       real time           0.04 seconds
+       user cpu time       0.05 seconds
+       system cpu time     0.00 seconds
+       memory              1190.93k
+       OS Memory           31652.00k
+       Timestamp           12/03/2026 11:42:52 AM
+       Step Count                        43  Switch Count  4
+       Page Faults                       0
+       Page Reclaims                     189
+       Page Swaps                        0
+       Voluntary Context Switches        33
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           544
+       
+ 
+ 204        
+ 205        title;
+ 206        footnote;
+ 207        ods text = "^{style [fontweight=bold fontsize=11pt color=#2B5C8F] Section 2.3: Graphical Visualizations}";
+ 208        
+ 209        /* Prepare summary datasets for accurate percentage bar charts */
+ 210        proc sql;
+ 211            create table WORK.fig1_rates as
+ 212            select Rural_Urban,
+ 213                   round(mean(Screened_Num)*100, 0.1) as Screening_Rate format=5.1
+ 214            from WORK.bc_study
+ 215            group by Rural_Urban;
+ NOTE: Table WORK.FIG1_RATES created, with 2 rows and 2 columns.
+ 
+ 216        
+ 217            create table WORK.fig2_rates as
+ 218            select Prior_Imaging_Available,
+ 219                   round(mean(Callback_Num)*100, 0.1) as Callback_Rate format=5.1
+ 220            from WORK.bc_study
+ 221            group by Prior_Imaging_Available;
+ NOTE: Table WORK.FIG2_RATES created, with 3 rows and 2 columns.
+ 
+ 222        quit;
+ NOTE: PROCEDURE SQL used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.00 seconds
+       memory              5721.93k
+       OS Memory           36256.00k
+       Timestamp           12/03/2026 11:42:52 AM
+       Step Count                        44  Switch Count  4
+       Page Faults                       0
+       Page Reclaims                     313
+       Page Swaps                        0
+       Voluntary Context Switches        31
+       Involuntary Context Switches      3
+       Block Input Operations            0
+       Block Output Operations           544
+       
+ 
+ 223        
+ 224        /* Figure 1: Screening Rates by Geographic Residence */
+ 225        title1 "Figure 1. Breast Cancer Screening Rates by Geographic Residence";
+ 226        footnote1 "Urban screening rate: 79.4%; Rural screening rate: 70.6% (p = 0.0280). Regional target = 80%.";
+ 227        proc sgplot data=WORK.fig1_rates;
+ 228            vbar Rural_Urban / response=Screening_Rate datalabel fillattrs=(color=CX2B5C8F) barwidth=0.5;
+ 229            refline 80 / axis=y lineattrs=(color=CX1B7837 pattern=shortdash thickness=2) label="Target (80%)";
+ 230            yaxis label="Up-to-Date Screening Rate (%)" values=(0 to 100 by 10) grid;
+ 231            xaxis label="Residence Type";
+ 232        run;
+ 
+ NOTE: PROCEDURE SGPLOT used (Total process time):
+       real time           0.21 seconds
+       user cpu time       0.07 seconds
+       system cpu time     0.03 seconds
+       memory              16321.45k
+       OS Memory           46496.00k
+       Timestamp           12/03/2026 11:42:53 AM
+       Step Count                        45  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     4387
+       Page Swaps                        0
+       Voluntary Context Switches        214
+       Involuntary Context Switches      5
+       Block Input Operations            0
+       Block Output Operations           928
+       
+ NOTE: There were 2 observations read from the data set WORK.FIG1_RATES.
+ 
+ 233        
+ 234        /* Figure 2: Callback Rates by Outside Prior Imaging Availability */
+ 235        title1 "Figure 2. Screening Callback Rate by Outside Prior Imaging Availability";
+ 236        footnote1 "Callback rate is 34.5% when outside records are missing vs. 8.7% when available and 8.2% for in-system only.";
+ 237        proc sgplot data=WORK.fig2_rates;
+ 238            vbar Prior_Imaging_Available / response=Callback_Rate datalabel fillattrs=(color=CXC0392B) barwidth=0.5;
+ 239            refline 10 / axis=y lineattrs=(color=CX555555 pattern=shortdash thickness=2) label="Benchmark (10%)";
+ 240            yaxis label="Callback Rate (%)" values=(0 to 45 by 5) grid;
+ 241            xaxis label="Outside Prior Imaging Availability";
+ 242        run;
+ 
+ NOTE: PROCEDURE SGPLOT used (Total process time):
+       real time           0.16 seconds
+       user cpu time       0.06 seconds
+       system cpu time     0.01 seconds
+       memory              3129.07k
+       OS Memory           46496.00k
+       Timestamp           12/03/2026 11:42:53 AM
+       Step Count                        46  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     747
+       Page Swaps                        0
+       Voluntary Context Switches        203
+       Involuntary Context Switches      1
+       Block Input Operations            0
+       Block Output Operations           736
+       
+ NOTE: There were 3 observations read from the data set WORK.FIG2_RATES.
+ 
+ 243        
+ 244        title;
+ 245        footnote;
+ 246        ods text = "^{style [fontweight=bold fontsize=11pt color=#2B5C8F] Section 2.4: Logistic Regression Models}";
+ 247        
+ 248        /* Crude Logistic Regression */
+ 249        title1 "Table 3A. Crude Logistic Regression: Rural Residence and Screening Adherence";
+ 250        proc logistic data=WORK.bc_study descending;
+ 251            class Rural_Urban (ref='Urban Residence') / param=ref;
+ 252            model Up_To_Date_Screening = Rural_Urban / clodds=wald;
+ 253        run;
+ 
+ NOTE: PROC LOGISTIC is modeling the probability that Up_To_Date_Screening='Yes / Up to Date'.
+ NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+ NOTE: There were 500 observations read from the data set WORK.BC_STUDY.
+ NOTE: PROCEDURE LOGISTIC used (Total process time):
+       real time           0.26 seconds
+       user cpu time       0.15 seconds
+       system cpu time     0.01 seconds
+       memory              6803.34k
+       OS Memory           49332.00k
+       Timestamp           12/03/2026 11:42:53 AM
+       Step Count                        47  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     1077
+       Page Swaps                        0
+       Voluntary Context Switches        242
+       Involuntary Context Switches      1
+       Block Input Operations            352
+       Block Output Operations           664
+       
+ 
+ 254        
+ 255        /* Adjusted Logistic Regression */
+ 256        title1 "Table 3B. Adjusted Logistic Regression: Multivariable Model";
+ 257        proc logistic data=WORK.bc_study descending;
+ 258            class Rural_Urban (ref='Urban Residence')
+ 259                  Insurance (ref='Commercial')
+ 260                  Annual_Wellness_Visit (ref='Yes')
+ 261                  No_Show_History (ref=first) / param=ref;
+ 262            model Up_To_Date_Screening = Rural_Urban Age Insurance Annual_Wellness_Visit No_Show_History / clodds=wald;
+ 263        run;
+ 
+ NOTE: PROC LOGISTIC is modeling the probability that Up_To_Date_Screening='Yes / Up to Date'.
+ NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+ NOTE: There were 500 observations read from the data set WORK.BC_STUDY.
+ NOTE: PROCEDURE LOGISTIC used (Total process time):
+       real time           0.33 seconds
+       user cpu time       0.20 seconds
+       system cpu time     0.01 seconds
+       memory              6082.65k
+       OS Memory           49332.00k
+       Timestamp           12/03/2026 11:42:53 AM
+       Step Count                        48  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     771
+       Page Swaps                        0
+       Voluntary Context Switches        281
+       Involuntary Context Switches      5
+       Block Input Operations            0
+       Block Output Operations           784
+       
+ 
+ 264        
+ 265        title;
+ 266        footnote;
+ 267        ods text = "^{style [fontweight=bold] Interpretation of Logistic Regression Results:} In the crude model, rural patients
+ 267      ! had 37.7% lower odds of being up-to-date on breast cancer screening than urban patients (Crude OR = 0.623, 95% CI: 0.408
+ 267      ! to 0.952, p = 0.0287). After adjusting for age, insurance type, annual wellness visits, and no-show history, rural
+ 267      ! residence remained a significant predictor with 40.6% lower odds of screening (Adjusted OR = 0.594, 95% CI: 0.385 to
+ 267      ! 0.916, p = 0.0185). Patients who did not have an annual wellness visit also had lower odds of screening (Adjusted OR =
+ 267      ! 0.641, 95% CI: 0.412 to 0.998, p = 0.0490), and patients with 2 missed appointments had 48.2% lower odds of screening
+ 267      ! compared to those with 0 missed appointments (Adjusted OR = 0.518, 95% CI: 0.297 to 0.902, p = 0.0200).";
+ 268        
+ 269        /*************************************************************************/
+ 270        /* PART 3: EHR DATA VALIDITY ASSESSMENT                                  */
+ 271        /*************************************************************************/
+ 272        
+ 273        title;
+ 274        footnote;
+ 275        ods text = "^{style [fontweight=bold fontsize=14pt color=#112244] Part 3: EHR Data Validity Assessment}";
+ 276        
+ 277        ods text = "In this dataset (N = 500), some variables are much more reliable than others. Administrative and billing
+ 277      ! fields like Patient_ID, Age, Clinic_ID, Insurance, and Annual_Wellness_Visit are usually accurate because they are
+ 277      ! checked during registration and tied to billing claims. Other fields, such as Race_Ethnicity and No_Show_History, can be
+ 277      ! less consistent because they depend on how front-desk staff record patient responses or clinic scheduling rules. The
+ 277      ! biggest data quality problem is in the outside imaging fields (Prior_Imaging_Outside_System and Prior_Imaging_Available).
+ 277      !  Out of 124 patients (24.8%) who had a prior mammogram outside our health system, 55 patients (44.4%) did not have those
+ 277      ! records available in our EHR, and 55 patients overall were flagged for a potential data quality issue. The dataset is
+ 277      ! also missing important clinical details for breast cancer screening, such as family history, BRCA genetic risk, breast
+ 277      ! tissue density, specific BI-RADS scores, and social factors like transportation access or travel distance.";
+ 278        
+ 279        ods text = "Missing external records and incomplete follow-up data create serious bias and patient safety risks. When
+ 279      ! outside mammograms are not recorded in our EHR, patients who actually got screened elsewhere are counted as overdue,
+ 279      ! which makes our quality reports look worse than they are. Missing prior films also hurt patient care directly: in our
+ 279      ! data, patients whose outside imaging was unavailable had a 34.5% callback rate (19 of 55), compared to 8.7% (6 of 69)
+ 279      ! when outside records were available and 8.2% for in-system patients. Without old films to compare against, radiologists
+ 279      ! have to call patients back for repeat mammograms, ultrasounds, or biopsies. This leads to extra healthcare costs, patient
+ 279      !  anxiety, and unnecessary radiation. The Harvard EHR case study shows how dangerous communication and system errors can
+ 279      ! be: an automated EHR reporting error kept an abnormal mammogram from reaching the provider, delaying cancer care and
+ 279      ! leading to a lawsuit. Overall, while our findings clearly show a rural screening gap, incomplete outside records mean our
+ 279      !  EHR reports do not tell the whole story until data sharing improves.";
+ 280        
+ 281        /*************************************************************************/
+ 282        /* PART 4: EXECUTIVE RECOMMENDATION BRIEF                                */
+ 283        /*************************************************************************/
+ 284        
+ 285        title;
+ 286        footnote;
+ 287        ods text = "^{style [fontweight=bold fontsize=14pt color=#112244] Part 4: Executive Recommendation Brief for
+ 287      ! Organizational Leadership}";
+ 288        ods text = "^{style [fontweight=bold fontsize=11pt color=#335588] To: Chief Quality Officer and Quality Improvement
+ 288      ! Committee | From: Health Analytics Consulting Team (Group 5)}";
+ 289        
+ 290        ods text = "^{style [fontweight=bold fontsize=12pt] 1. Summary of Findings}";
+ 291        ods text = "Our health system is below its 80% breast cancer screening target, with an overall screening rate of 76.4%
+ 291      ! (382 of 500 patients). There is a clear gap between urban and rural patients: 79.4% of urban patients are up-to-date
+ 291      ! compared to only 70.6% of rural patients (p = 0.0280). Our consulting team was asked to evaluate this gap after
+ 291      ! leadership reviewed Sprague et al. (2021) on rural screening barriers and the Harvard EHR safety case, where a reporting
+ 291      ! error delayed a breast cancer diagnosis and caused a lawsuit. Our primary research question asked whether rural patients
+ 291      ! are less likely to be up-to-date on screening after accounting for age, insurance, wellness visits, and no-shows.
+ 291      ! Logistic regression confirmed that rural patients have 40.6% lower odds of being screened (Adjusted OR = 0.594, p =
+ 291      ! 0.0185). Skipping an annual wellness visit (p = 0.0490) and having 2 missed appointments (p = 0.0200) also lowered
+ 291      ! screening odds. In addition, 44.4% of patients with outside mammograms were missing prior records in our EHR, which drove
+ 291      !  their callback rate up to 34.5% compared to 8.7% when prior records were available.";
+ 292        
+ 293        ods text = "^{style [fontweight=bold fontsize=12pt] 2. Recommended Evidence-Based Interventions}";
+ 294        
+ 295        /* Native SAS dataset and PROC REPORT for Interventions Table */
+ 296        data WORK.interventions;
+ 297            length Intervention $55 Evidence $160 Expected_Benefit $140;
+ 298            Intervention = "1. Mobile Mammography and Rural Outreach";
+ 299            Evidence = "Sprague et al. (2021) showed that travel distance and lack of local imaging centers are major barriers
+ 299      ! for rural women.";
+ 300            Expected_Benefit = "Brings screening directly to rural communities and helps raise rural screening from 70.6% toward
+ 300      ! the 80% target.";
+ 301            output;
+ 302            Intervention = "2. Patient Navigation and Reminder Calls";
+ 303            Evidence = "Evidence shows personal navigation and automated reminders reduce missed appointments and help patients
+ 303      ! complete preventive visits.";
+ 304            Expected_Benefit = "Lowers no-shows and reaches the 118 patients who missed a screening opportunity.";
+ 305            output;
+ 306            Intervention = "3. HIE Outside Image Sharing and Tracking (Informatics)";
+ 307            Evidence = "Addresses the communication and data gaps seen in the Harvard EHR case by pulling outside mammograms
+ 307      ! before appointments.";
+ 308            Expected_Benefit = "Cuts the 34.5% callback rate for missing outside records down toward 10% and prevents missed
+ 308      ! follow-ups.";
+ 309            output;
+ 310        run;
+ 
+ NOTE: The data set WORK.INTERVENTIONS has 3 observations and 3 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              679.21k
+       OS Memory           46748.00k
+       Timestamp           12/03/2026 11:42:53 AM
+       Step Count                        49  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     80
+       Page Swaps                        0
+       Voluntary Context Switches        11
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           264
+       
+ 
+ 311        
+ 312        title1 "Table 4. Recommended Evidence-Based Interventions";
+ 313        proc report data=WORK.interventions nowd;
+ 314            column Intervention Evidence Expected_Benefit;
+ 315            define Intervention / display "Intervention" style(column)=[width=2.2in fontweight=bold];
+ 316            define Evidence / display "Evidence Supporting Recommendation" style(column)=[width=3.0in];
+ 317            define Expected_Benefit / display "Expected Benefit" style(column)=[width=2.8in];
+ 318        run;
+ 
+ NOTE: There were 3 observations read from the data set WORK.INTERVENTIONS.
+ NOTE: PROCEDURE REPORT used (Total process time):
+       real time           0.02 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.00 seconds
+       memory              6629.89k
+       OS Memory           51872.00k
+       Timestamp           12/03/2026 11:42:54 AM
+       Step Count                        50  Switch Count  1
+       Page Faults                       0
+       Page Reclaims                     418
+       Page Swaps                        0
+       Voluntary Context Switches        21
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           72
+       
+ 
+ 319        
+ 320        title;
+ 321        footnote;
+ 322        ods text = "^{style [fontweight=bold fontsize=12pt] 3. Data Infrastructure Recommendations}";
+ 323        ods text = "First, we should connect our EHR and imaging system to the regional Health Information Exchange (HIE) so
+ 323      ! prior outside mammograms and reports are pulled automatically 72 hours before a scheduled visit. Second, we should add an
+ 323      !  automated closed-loop tracking alert in the EHR that tracks every abnormal screening result and alerts the primary care
+ 323      ! provider and care coordinator if follow-up is not scheduled within 14 days.";
+ 324        
+ 325        ods text = "^{style [fontweight=bold fontsize=12pt] 4. Measuring Success}";
+ 326        
+ 327        /* Native SAS dataset and PROC REPORT for Metrics Table */
+ 328        data WORK.metrics;
+ 329            length Metric $50 Why_It_Matters $160 Desired_Direction $110;
+ 330            Metric = "1. Rural Breast Cancer Screening Rate";
+ 331            Why_It_Matters = "Tracks whether our rural outreach is closing the 8.8% gap and meeting HEDIS quality targets.";
+ 332            Desired_Direction = "Increase (from 70.6% to >= 80.0%)";
+ 333            output;
+ 334            Metric = "2. Screening Callback Rate";
+ 335            Why_It_Matters = "Shows whether radiologists have prior films needed to avoid unnecessary repeat imaging and patient
+ 335      ! anxiety.";
+ 336            Desired_Direction = "Decrease (from 34.5% in missing-record group to <= 10.0%)";
+ 337            output;
+ 338            Metric = "3. Outside Prior Imaging Availability Rate";
+ 339            Why_It_Matters = "Measures how well our HIE connection pulls external mammograms into the EHR before the patient's
+ 339      ! visit.";
+ 340            Desired_Direction = "Increase (from 55.6% to >= 95.0%)";
+ 341            output;
+ 342        run;
+ 
+ NOTE: The data set WORK.METRICS has 3 observations and 3 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              672.15k
+       OS Memory           46236.00k
+       Timestamp           12/03/2026 11:42:54 AM
+       Step Count                        51  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     78
+       Page Swaps                        0
+       Voluntary Context Switches        14
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           264
+       
+ 
+ 343        
+ 344        title1 "Table 5. Key Metrics for Leadership Monitoring";
+ 345        proc report data=WORK.metrics nowd;
+ 346            column Metric Why_It_Matters Desired_Direction;
+ 347            define Metric / display "Metric" style(column)=[width=2.2in fontweight=bold];
+ 348            define Why_It_Matters / display "Why It Matters" style(column)=[width=3.2in];
+ 349            define Desired_Direction / display "Desired Direction" style(column)=[width=2.4in];
+ 350        run;
+ 
+ NOTE: There were 3 observations read from the data set WORK.METRICS.
+ NOTE: PROCEDURE REPORT used (Total process time):
+       real time           0.01 seconds
+       user cpu time       0.02 seconds
+       system cpu time     0.01 seconds
+       memory              6660.81k
+       OS Memory           51368.00k
+       Timestamp           12/03/2026 11:42:54 AM
+       Step Count                        52  Switch Count  1
+       Page Faults                       0
+       Page Reclaims                     366
+       Page Swaps                        0
+       Voluntary Context Switches        13
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           16
+       
+ 
+ 351        
+ 352        title;
+ 353        footnote;
+ 354        ods text = "^{style [fontweight=bold fontsize=12pt] 5. Final Recommendation}";
+ 355        ods text = "We recommend that the Chief Quality Officer invest organizational resources in these three interventions and
+ 355      ! informatics upgrades. Improving rural screening helps us meet quality benchmarks tied to value-based care payments,
+ 355      ! pulling outside records saves money by reducing repeat diagnostic scans, and closed-loop result tracking protects
+ 355      ! patients from delayed diagnoses like the one in the Harvard EHR case.";
+ 356        
+ 357        /*************************************************************************/
+ 358        /* PART 5: AI EVALUATION AND APPENDIX                                    */
+ 359        /*************************************************************************/
+ 360        
+ 361        title;
+ 362        footnote;
+ 363        ods text = "^{style [fontweight=bold fontsize=14pt color=#112244] Part 5: Generative AI Evaluation}";
+ 364        
+ 365        ods text = "To help draft the initial outline of our executive brief, our team compared Microsoft Copilot, ChatGPT, and
+ 365      ! Claude. We chose Microsoft Copilot because it works directly inside our school Microsoft 365 tools and gave a clean,
+ 365      ! structured memo format for hospital leadership. Copilot did well at organizing the main headings and keeping the tone
+ 365      ! professional for a Chief Quality Officer. However, it was missing all of our actual project data: it did not know our
+ 365      ! 500-patient sample size, our rural vs. urban rates (70.6% vs. 79.4%), our adjusted odds ratio (0.594), or our 34.5%
+ 365      ! callback rate for missing outside imaging.";
+ 366        
+ 367        ods text = "Because of those gaps, we had to check every number and rewrite most of the draft. Copilot also included a
+ 367      ! generic national screening rate of 72% that did not match our health system's 76.4% rate, and it suggested a generic
+ 367      ! phone app instead of HIE image sharing and closed-loop tracking tied to the Harvard case study. Overall, the initial AI
+ 367      ! draft was a useful starting outline, but it was not ready for leadership until our team replaced the generic statements
+ 367      ! with our verified SAS results and specific health informatics recommendations.";
+ 368        
+ 369        ods text = "^{style [fontweight=bold fontsize=12pt] Appendix: Prompt Submitted and Unedited Draft Output}";
+ 370        ods text = "^{style [fontweight=bold] Prompt:} Act as a health informatics consultant preparing an executive brief under
+ 370      ! 1,000 words for a Chief Quality Officer and Quality Improvement Committee. Cover rural vs. urban breast cancer screening
+ 370      ! disparities (Sprague et al., 2021), EHR data risks from the Harvard case study, three interventions (at least one
+ 370      ! informatics), two data infrastructure improvements, three metrics, and a final investment recommendation.";
+ 371        ods text = "^{style [fontweight=bold] Unedited Draft Output:} EXECUTIVE BRIEFING: BREAST CANCER SCREENING DISPARITIES AND
+ 371      !  EHR DATA QUALITY. National screening rates are around 72%, and rural patients face barriers like travel time and fewer
+ 371      ! specialists (Sprague et al., 2021). The Harvard EHR case shows that reporting errors can delay diagnosis and cause
+ 371      ! lawsuits. Recommended Interventions: 1. Mobile mammography vans for rural clinics. 2. Community health worker outreach
+ 371      ! and a patient app. 3. Health Information Exchange (HIE) gateway for outside images. Infrastructure: 1. Upgrade HL7/FHIR
+ 371      ! interfaces to pull outside images. 2. Build a 30-day closed-loop alert engine for abnormal results. Metrics: Rural
+ 371      ! screening rate (>80%, increase), callback rate (<10%, decrease), and outside record capture (>90%, increase). Final
+ 371      ! Recommendation: Invest resources to improve screening access and EHR safety.";
+ 372        
+ 373        /*************************************************************************/
+ 374        /* CLOSE ODS HTML5                                                       */
+ 375        /*************************************************************************/
+ 376        
+ 377        ods html5 close;
+ 378        ods graphics off;
+ 379        
+ 380        
+ 381        OPTIONS NONOTES NOSTIMER NOSOURCE NOSYNTAXCHECK;
+ 391        
