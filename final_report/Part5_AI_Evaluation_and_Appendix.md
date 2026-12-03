@@ -1,57 +1,45 @@
-# Part 5: Generative AI Critical Evaluation and Verification
+# Part 5: Generative AI Evaluation and Appendix
 
 **Course:** HIM 6464C - Epidemiology, Analytics, and Quality Management  
-**Consulting Team:** Group 5  
-**Deliverable:** Critical Evaluation of Generative AI for Healthcare Leadership Communication  
+**Group:** Group 5  
 
 ---
 
-## 1. Critical Evaluation Narrative (1–2 Paragraphs)
+## 1. AI Evaluation (1-2 Paragraphs)
 
-In evaluating generative artificial intelligence platforms to assist with drafting our leadership communication, our consulting team compared three primary tools: Microsoft Copilot, OpenAI ChatGPT, and Anthropic Claude. We selected Microsoft Copilot because of its native enterprise integration within the healthcare organization's Microsoft 365 environment, its robust adherence to corporate data governance boundaries, and its demonstrated ability to structure formal executive memoranda tailored to C-suite leadership. Microsoft Copilot performed well in rapidly organizing complex healthcare concepts into a coherent executive framework, establishing an authoritative and persuasive administrative tone, and drafting standard public health problem descriptions. However, critical domain-specific information was completely absent from the initial AI output. Because the language model had no direct visibility into our health system's empirical dataset (N = 500) or local clinic network (Clinics A through H), it could not provide the exact statistical values necessary for evidence-based decision-making. Specifically, the AI omitted our multivariable adjusted odds ratio (aOR = 0.594, p = 0.0185), failed to account for clinic-level disparities, overlooked the protective role of annual wellness visits (p = 0.0490) and the negative impact of clinic no-shows (p = 0.0200), and was entirely unaware of our key clinical finding: the dramatic four-fold increase in diagnostic callbacks (34.5% vs. 8.7%) caused by missing external mammograms.
+To help draft the initial outline of our executive brief, our team compared Microsoft Copilot, ChatGPT, and Claude. We chose Microsoft Copilot because it works directly inside our school Microsoft 365 tools and gave a clean, structured memo format for hospital leadership. Copilot did well at organizing the main headings and keeping the tone professional for a Chief Quality Officer. However, it was missing all of our actual project data: it did not know our 500-patient sample size, our rural vs. urban screening rates (70.6% vs. 79.4%), our adjusted odds ratio (0.594), or our 34.5% callback rate for missing outside imaging.
 
-Consequently, substantial human verification and content revisions were required before the brief could be submitted to the Chief Quality Officer and Quality Improvement Committee. The unedited AI draft contained notable factual inaccuracies, including hallucinating a generic national screening benchmark of 72.0% that contradicted our health system's empirical performance (76.4%), and proposing generalized community app interventions that failed to address the systemic EHR interoperability breakdown central to the Harvard malpractice case. Furthermore, the initial AI phrasing was overly verbose and theoretical, lacking the operational specificity demanded by health system executives. Our student team critically revised the text, replacing generic generalities with empirical SAS logistic regression findings, embedding specific health informatics solutions (automated HIE DICOM ingestion and closed-loop EHR alert engines), and refining the tone to eliminate speculative phrasing. This critical review demonstrated that while generative AI serves as an effective accelerator for structural outlining, rigorous human oversight, domain expertise, and empirical data verification are non-negotiable prerequisites when communicating high-stakes healthcare quality information.
+Because of those gaps, we had to check every number and rewrite most of the draft. Copilot also included a generic national screening rate of 72% that did not match our health system's 76.4% rate, and it suggested a generic phone app instead of HIE image sharing and closed-loop tracking tied to the Harvard case study. Overall, the initial AI draft was a useful starting outline, but it was not ready for leadership until our team replaced the generic statements with our verified SAS results and specific health informatics recommendations.
 
 ---
 
-## 2. Appendix: Generative AI Documentation
+## 2. Appendix: Prompt Submitted and Unedited Draft Output
 
-### A. Prompt Submitted to Generative AI Platform (Microsoft Copilot)
-
+### Prompt Submitted to Microsoft Copilot
 ```text
-Act as a health informatics consultant preparing an executive briefing for the Chief Quality Officer and Quality Improvement Committee of a regional healthcare system. The health system serves both urban and rural clinics. Recent data shows disparities in breast cancer screening, and leadership is concerned about EHR data quality following a real-world Harvard case study where an automated EHR reporting error delayed a breast cancer diagnosis and led to a lawsuit. Summarize the problem, reference Sprague et al. (2021) on rural screening barriers, provide three evidence-based interventions (with at least one focused on health informatics/interoperability), recommend two data infrastructure enhancements, list three balanced metrics for leadership to monitor, and make a final recommendation on whether to invest resources. Keep the brief professional, persuasive, and under 1,000 words.
+Act as a health informatics consultant preparing an executive brief under 1,000 words for a Chief Quality Officer and Quality Improvement Committee. Cover rural vs. urban breast cancer screening disparities (Sprague et al., 2021), EHR data risks from the Harvard case study, three interventions (at least one informatics), two data infrastructure improvements, three metrics, and a final investment recommendation.
 ```
 
-### B. Original, Unedited AI-Generated Output
-
+### Original, Unedited Draft Output
 ```text
-EXECUTIVE BRIEFING: ADDRESSING BREAST CANCER SCREENING DISPARITIES AND EHR DATA INTEGRITY
+EXECUTIVE BRIEFING: BREAST CANCER SCREENING DISPARITIES AND EHR DATA QUALITY
 
-TO: Chief Quality Officer & Quality Improvement Committee
-FROM: Quality Analytics Advisory Team
-DATE: November 2026
-SUBJECT: Quality Improvement and EHR Reliability Strategy
+National screening rates are around 72%, and rural patients face barriers like travel time and fewer specialists (Sprague et al., 2021). The Harvard EHR case shows that reporting errors can delay diagnosis and cause lawsuits.
 
-EXECUTIVE SUMMARY
-Breast cancer screening remains one of the most effective preventive measures in modern medicine, yet our health system continues to experience persistent screening gaps between urban and rural populations. National data indicates screening adherence often hovers around 72%, and rural populations face unique geographical challenges. As highlighted in recent literature by Sprague et al. (2021), rural women experience substantial barriers including long travel times, limited access to digital mammography centers, and provider shortages. Furthermore, our organization's recent review of the Harvard EHR safety case study emphasizes that incomplete health data and communication breakdowns within the EHR can lead to catastrophic diagnostic delays, severe patient harm, and substantial legal liability.
+Recommended Interventions:
+1. Mobile mammography vans for rural clinics.
+2. Community health worker outreach and a patient app.
+3. Health Information Exchange (HIE) gateway for outside images.
 
-PRIMARY FINDINGS & EHR DATA LIMITATIONS
-Our preliminary evaluation indicates that rural patients have lower screening compliance compared to urban patients. However, our assessment also revealed significant limitations in our electronic records. Many patients receive care across disparate health systems, and when mammograms performed at external imaging centers are not transferred to our EHR, our quality metrics appear falsely depressed. Furthermore, when radiologists lack prior comparison mammograms, callback rates rise dramatically, causing unnecessary patient distress and costly repeat imaging. Incomplete EHR documentation prevents our clinical teams from identifying true care gaps.
+Infrastructure:
+1. Upgrade HL7/FHIR interfaces to pull outside images.
+2. Build a 30-day closed-loop alert engine for abnormal results.
 
-RECOMMENDED EVIDENCE-BASED INTERVENTIONS
-1. Mobile Mammography Units: Deploy mobile screening vans equipped with 3D tomosynthesis to rural clinics to eliminate transportation barriers, supported by evidence from Sprague et al. (2021).
-2. Patient Navigation & Automated Outreach: Implement community health workers and automated phone reminders to engage patients who miss appointments.
-3. Health Information Exchange (HIE) Image Gateway: Establish an automated HIE interface to query regional imaging centers for outside mammography reports and images.
+Metrics:
+- Rural screening rate (>80%, increase)
+- Callback rate (<10%, decrease)
+- Outside record capture (>90%, increase)
 
-DATA INFRASTRUCTURE RECOMMENDATIONS
-1. Interoperability Pipeline: Upgrade our HL7 and FHIR interfaces to enable automated transfer of external imaging records into our enterprise PACS.
-2. Closed-Loop Alert Engine: Build an automated tracking module in the EHR that notifies providers of abnormal mammogram results and alerts navigators if follow-up is not scheduled within 30 days.
-
-BALANCED SCORECARD METRICS
-- Rural Screening Rate: Target >80% (Direction: Increase)
-- Screening Callback Rate: Target <10% (Direction: Decrease)
-- External Record Ingestion Rate: Target >90% (Direction: Increase)
-
-FINAL RECOMMENDATION
-We strongly advise leadership to allocate capital resources toward this comprehensive strategy. Improving screening access and securing our EHR data pipeline will protect patient safety, prevent delayed diagnoses, and ensure compliance with national quality measures.
+Final Recommendation:
+Invest resources to improve screening access and EHR safety.
 ```

@@ -1,72 +1,40 @@
 # Step-by-Step Guide: Running the Final Project in SAS OnDemand for Academics (ODA)
 
-This quick, foolproof guide shows you exactly how to run the project code in SAS OnDemand for Academics and download your official ODS HTML report and SAS Log in less than 5 minutes.
+Follow these steps to run `Final_Project.sas` in SAS OnDemand for Academics and download your self-contained `Final_Project.html` report and SAS Log.
 
 ---
 
 ## 1. Log in to SAS OnDemand for Academics
-1. Go to the official SAS OnDemand login portal: [https://welcome.oda.sas.com/](https://welcome.oda.sas.com/)
-2. Enter your **SAS profile email** and **password**.
-3. Under **Applications**, click on **SAS Studio** to launch the cloud environment.
+1. Go to [https://welcome.oda.sas.com/](https://welcome.oda.sas.com/) and sign in with your SAS account.
+2. Under **Applications**, click **SAS Studio**.
 
 ---
 
-## 2. Create Your Project Folder
-1. On the left sidebar in SAS Studio, locate the **Server Files and Folders** panel.
-2. Expand **Files (Home)**.
-3. Right-click on **Files (Home)** &rarr; select **New** &rarr; select **Folder**.
-4. Name the folder: `HIM6464` and click **Save**.
+## 2. Open Your `HIM6464` Folder
+1. In the left **Server Files and Folders** panel, expand **Files (Home)** (or your `sasuser.v94` folder where `HIM6464` is located).
+2. Make sure both `bc.sas7bdat` and the updated `Final_Project.sas` (from `code/Final_Project.sas`) are uploaded into your `HIM6464` folder.
+   - If you already have an older `Final_Project.sas` in SAS Studio, upload the updated one and choose to overwrite it.
 
 ---
 
-## 3. Upload the Dataset and SAS Program
-1. Click to open your new `HIM6464` folder.
-2. Click the **Upload** icon (the small computer monitor with an upward arrow on the toolbar above the file tree).
-3. Click **Choose Files** and upload:
-   - `bc.sas7bdat` (located in your local `data/` folder)
-   - `Final_Project.sas` (located in your local `code/` folder)
-4. Click **Upload**. Both files will now appear inside your `HIM6464` folder on SAS Studio.
+## 3. Check Your Path
+Line 8 of `code/Final_Project.sas` is already set to your SAS OnDemand folder path:
+```sas
+%let sas_path = /home/u64541413/sasuser.v94/HIM6464;
+```
+*(If you ever move the folder, right-click the folder -> **Properties** -> copy the **Location** path and update line 8.)*
 
 ---
 
-## 4. Get Your Exact SAS File Path (Important!)
-1. Right-click on your `HIM6464` folder in the left sidebar.
-2. Select **Properties**.
-3. Look at the **Location** field (it will look like `/home/u12345678/HIM6464` or similar with your unique user ID).
-4. Copy this location path to your clipboard.
+## 4. Run `Final_Project.sas`
+1. Double-click `Final_Project.sas` in SAS Studio to open it.
+2. Click the **Run** button (running person icon) or press **F3**.
+3. The program uses `ods html5 ... options(bitmap_mode='inline');`, which embeds all graphs directly inside `Final_Project.html`. You do **not** need to download any separate PNG image files.
 
 ---
 
-## 5. Open and Run `Final_Project.sas`
-1. Double-click `Final_Project.sas` in the left panel to open it in the code editor.
-2. At the top of the program (around line 8), locate the line:
-   ```sas
-   %let sas_path = /home/uXXXXXXX/HIM6464;
-   ```
-3. Replace `/home/uXXXXXXX/HIM6464` with your actual copied path from Step 4. (For example: `%let sas_path = /home/u98765432/HIM6464;`).
-4. Click the running person icon (**Run** button or press **F3** on your keyboard).
-5. The program will execute all data management steps, descriptive tables, bivariate cross-tabulations, graphics, crude logistic regression, and adjusted logistic regression.
-
----
-
-## 6. View and Download Your Deliverables
-Once the program finishes running:
-1. **View the Results Tab**:
-   - SAS Studio will display the **Results** tab showing the full ODS HTML report.
-2. **Download the HTML Notebook**:
-   - In the left sidebar under `HIM6464`, right-click on the newly created `Final_Project.html` file.
-   - Select **Download File**.
-   - Save it to your computer (you can place it in your local `output/` folder).
-3. **Download the SAS Log**:
-   - In the SAS Studio code editor window, click the **Log** tab next to Code/Results.
-   - Click the download icon (or select all log text &rarr; copy &rarr; paste into `output/Final_Project.log`).
-
----
-
-## Summary Checklist
-- [x] Folder `HIM6464` created in Files (Home).
-- [x] `bc.sas7bdat` and `Final_Project.sas` uploaded.
-- [x] `%let sas_path` updated with your user path.
-- [x] Run button pressed (F3).
-- [x] `Final_Project.html` downloaded and verified.
-- [x] `Final_Project.log` saved and verified with 0 errors.
+## 5. Download Your Deliverables
+1. In the left sidebar under `HIM6464`, right-click `Final_Project.html` -> **Download File**.
+2. Open the downloaded `Final_Project.html` in your browser to confirm all tables and charts display properly.
+3. Click the **Log** tab in SAS Studio and verify there are 0 errors, then save/copy the log to `output/Final_Project.log` if needed.
+4. Upload `Final_Project.html` to Canvas.
